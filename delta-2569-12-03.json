@@ -1,0 +1,80 @@
+{
+ "confirmed": "2 ธันวาคม 2569",
+ "note": "confirm 28/11-2/12 (เตรียม/ติดตั้งอุปกรณ์ดันท่อ MH.11-12 133.74 ม./44 ท่อน; Bracing ชั้น 3 MH.1; สกัด Soft eye MH.11-12; เทพื้นบ่อ MH.1; เตรียมงาน Bracing ชั้น 1 MH.2); add 3/12 plan (unconfirmed)",
+ "records": [
+  {
+   "iso": "2569-11-28",
+   "text": "1. เตรียมงานดันท่อ MH.11-MH.12 (133.74 ม. 44 ท่อน)\n2. ติดตั้ง Bracing ชั้น 3 บ่อ MH.1",
+   "wells": [
+    "MH.11",
+    "MH.12",
+    "MH.1"
+   ],
+   "unconfirmed": false,
+   "holiday": false,
+   "reportUrl": "https://drive.google.com/file/d/1IiBWJDbVnnPZB_Vj02JdqqgbS5H94HHs/view"
+  },
+  {
+   "iso": "2569-11-29",
+   "text": "1. ติดตั้งอุปกรณ์งานดันท่อ MH.11-MH.12 (133.74 ม. 44 ท่อน)\n2. ติดตั้ง Bracing ชั้น 3 บ่อ MH.1",
+   "wells": [
+    "MH.11",
+    "MH.12",
+    "MH.1"
+   ],
+   "unconfirmed": false,
+   "holiday": false,
+   "reportUrl": "https://drive.google.com/file/d/1D_iQp71UnP3R_p0taHo7qwKefQY2DiyR/view"
+  },
+  {
+   "iso": "2569-11-30",
+   "text": "1. สกัด Soft eye MH.11-MH.12 (133.74 ม. 44 ท่อน)\n2. เทพื้นบ่อ MH.1",
+   "wells": [
+    "MH.11",
+    "MH.12",
+    "MH.1"
+   ],
+   "unconfirmed": false,
+   "holiday": false,
+   "reportUrl": "https://drive.google.com/file/d/1DWj5YZ6lbCqA9S95dUYcFrN2FYFpU3iR/view"
+  },
+  {
+   "iso": "2569-12-01",
+   "text": "1. ติดตั้งอุปกรณ์ MH.11-MH.12 (133.74 ม. 44 ท่อน)\n2. เตรียมงานติดตั้ง Bracing ชั้น 1 บ่อ MH.2",
+   "wells": [
+    "MH.11",
+    "MH.12",
+    "MH.2"
+   ],
+   "unconfirmed": false,
+   "holiday": false,
+   "reportUrl": "https://drive.google.com/file/d/1CQDpVphJTmNc1cXB_I09HGhtB7SDec7w/view"
+  },
+  {
+   "iso": "2569-12-02",
+   "text": "1. ติดตั้งอุปกรณ์ MH.11-MH.12 (133.74 ม. 44 ท่อน)",
+   "wells": [
+    "MH.11",
+    "MH.12"
+   ],
+   "unconfirmed": false,
+   "holiday": false,
+   "reportUrl": "https://drive.google.com/file/d/1Cjwc6YuM5K8zgbY44TzPqv8XTWmuj7mY/view"
+  },
+  {
+   "iso": "2569-12-03",
+   "text": "1. ติดตั้งอุปกรณ์งานดันท่อ MH.11-MH.12\n2. ติดตั้ง Bracing ชั้น 1 บ่อ MH.2",
+   "wells": [
+    "MH.11",
+    "MH.12",
+    "MH.2"
+   ],
+   "unconfirmed": true,
+   "holiday": false,
+   "reportUrl": "https://drive.google.com/file/d/1Cjwc6YuM5K8zgbY44TzPqv8XTWmuj7mY/view"
+  }
+ ],
+ "wellStatus": {
+  "MH.1": "complete"
+ }
+}
