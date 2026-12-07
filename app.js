@@ -157,6 +157,7 @@ function renderAlignmentStrip(){
   html += `<text x="${padX}" y="${yBranch-20}" font-family="IBM Plex Sans Thai" font-size="10.5" fill="var(--ink-soft)" font-weight="600">ฝั่งขาออก (branch)</text>`;
 
   // ── ช่วงท่อแนวประธาน (สี = สถานะช่วง, เลข = ระยะดันจริง) ──
+  const segLabelLv=[];
   for(let i=0;i<net.main.length-1;i++){
     const a=net.main[i], b=net.main[i+1];
     const x1=X[a.w]+sq/2+3, x2=X[b.w]-sq/2-3;
@@ -175,7 +176,16 @@ function renderAlignmentStrip(){
       html += `<line x1="${xs}" y1="${yMain}" x2="${xe}" y2="${yMain}" stroke="${jc}" stroke-width="7" stroke-linecap="butt"><title>${tip}</title></line>`;
       if(frac<1){ const d=rev?-1:1;   // หัวเจาะ (ลูกศรชี้ทิศดัน)
         html += `<path d="M${xe} ${yMain-6} L${xe+d*8} ${yMain} L${xe} ${yMain+6} Z" fill="${jc}"><title>หัวเจาะ · ${tip}</title></path>`; }
-      html += `<text x="${mx}" y="${yMain+38}" text-anchor="middle" font-family="IBM Plex Sans Thai" font-size="9" fill="var(--amber)" font-weight="700">ดันแล้ว ${fmtM(sp.done)}/${fmtM(sp.total)} ม. (${(sp.done/sp.total*100).toFixed(1)}%)</text>`;
+      // ป้ายความคืบหน้า: ช่วงที่อยู่ติดกันจะสลับลงคนละชั้น + เส้นนำ ไม่ให้ตัวเลขซ้อนกัน
+      const lbl=`ดันแล้ว ${fmtM(sp.done)}/${fmtM(sp.total)} ม. (${(sp.done/sp.total*100).toFixed(1)}%)`;
+      const lw=lbl.length*4.7+8;
+      let lv=0;
+      while(lv<segLabelLv.length && segLabelLv[lv].some(o=>Math.abs(o.mx-mx)<(o.lw+lw)/2+4)) lv++;
+      if(!segLabelLv[lv]) segLabelLv[lv]=[];
+      segLabelLv[lv].push({mx,lw});
+      const ly=yMain+38+lv*15;
+      if(lv>0) html += `<line x1="${mx}" y1="${yMain+28}" x2="${mx}" y2="${ly-9}" stroke="var(--amber)" stroke-width="0.8" stroke-dasharray="2 2"/>`;
+      html += `<text x="${mx}" y="${ly}" text-anchor="middle" font-family="IBM Plex Sans Thai" font-size="9" fill="var(--amber)" font-weight="700">${lbl}</text>`;
     }
     html += `<text x="${mx}" y="${yMain+24}" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="var(--ink-soft)">${sp?fmtM(sp.total):a.distTo}</text>`;
     if(isSCP) html += `<text x="${mx}" y="${yMain-9}" text-anchor="middle" font-family="IBM Plex Mono" font-size="7.5" fill="${SCP}" font-weight="700">SCP</text>`;
