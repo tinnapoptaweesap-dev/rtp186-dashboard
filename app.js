@@ -116,7 +116,7 @@ function segStatus(fromW){
   if(!s) return "none";
   return s.done >= s.total ? "complete" : (s.done > 0 ? "progress" : "early");
 }
-function fmtM(n){ return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+function fmtM(n){ return Number.isInteger(n) ? String(n) : String(+n.toFixed(2)); }
 
 function renderAlignmentStrip(){
   const svg = document.getElementById("alignmentSvg");
