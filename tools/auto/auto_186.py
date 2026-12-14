@@ -159,14 +159,20 @@ def run(args):
         step_summary("ยังไม่ได้ตั้ง secret `GDRIVE_SA_KEY` จึงยังไม่ทำอะไร (ดู tools/auto/README.md)")
         return 0
     files = []
-    for fi in drive.list_folder(CFG["drive_folder_id"]):
+    listing = drive.list_folder(CFG["drive_folder_id"])
+    seen = 0
+    for fi in listing:
         m = re.match(CFG["file_pattern"], fi["name"], re.I)
         if m:
+            seen += 1
             dd, mm, yy = (int(x) for x in m.groups())
             t = (yy, mm, dd)
             if t > add_days(last_conf, 1):
                 files.append((t, fi))
     files.sort(key=lambda x: x[0])
+    print(f"Drive: เห็นไฟล์ในโฟลเดอร์ {len(listing)} ไฟล์ เป็นใบรายงาน {seen} ไฟล์ ใหม่ {len(files)} ไฟล์")
+    if seen == 0:
+        raise NeedsHuman("มองไม่เห็นใบรายงานใน Drive", "โฟลเดอร์ 01_Reports_Inbox ว่าง หรือยังไม่ได้แชร์ให้บัญชีบริการ (สิทธิ์ผู้มีสิทธิ์อ่าน) หรือชื่อไฟล์เปลี่ยนรูปแบบ")
     if not files:
         step_summary(f"รทป.186: ไม่มีรายงานใหม่หลังวันที่ยืนยันล่าสุด {meta['lastConfirmed']} — ไม่ push")
         return 0
