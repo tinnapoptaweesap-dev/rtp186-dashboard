@@ -1,0 +1,53 @@
+# อัปเดต dashboard รทป.186 อัตโนมัติจากใบรายงานประจำวันใน Google Drive
+# ทุกจันทร์ พุธ ศุกร์ 08:30 น. (เวลาไทย) และกด Run workflow เองได้
+# ถ้าเจอเรื่องที่สคริปต์ตัดสินเองไม่ได้ จะไม่ push อะไร และเปิด Issue (label: needs-claude) ไว้แทน
+name: อัปเดต dashboard อัตโนมัติ
+
+on:
+  schedule:
+    - cron: "30 1 * * 1,3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ติดตั้งเครื่องมืออ่าน PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          pip install -q google-auth requests
+
+      - name: อ่านรายงานและสร้าง data.js
+        id: run
+        env:
+          GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/auto/auto_186.py
+
+      - name: push data.js
+        env:
+          MSG: ${{ steps.run.outputs.commit_message }}
+        run: |
+          if git diff --quiet -- data.js; then echo "data.js ไม่เปลี่ยน ไม่ push"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js
+          git commit -q -m "$MSG"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          echo "push แล้ว: $MSG"
