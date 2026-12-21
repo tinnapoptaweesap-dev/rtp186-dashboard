@@ -204,7 +204,10 @@ def run(args):
             if c is None:
                 raise NeedsHuman("อ่านยอดสะสมไม่ได้", f"`{name}` แถว {RCP} ไม่มียอดถึงวันนี้")
             prev = cum.get(RCP)
-            if prev is not None and abs(prev + today - c) > 0.011:
+            fix = CFG.get("cum_accept", {}).get(name)
+            if prev is not None and abs(prev + today - c) > 0.011 and fix:
+                notes.append(f"`{name}`: ยอดเดิม {f(prev)} + วันนี้ {f(today)} ไม่เท่ายอดในใบ {f(c)} — ใช้ยอดในใบ ({fix})")
+            elif prev is not None and abs(prev + today - c) > 0.011:
                 raise NeedsHuman("ยอดดันท่อสะสมไม่ต่อเนื่อง",
                                  f"`{name}`: ยอดเดิม {f(prev)} + วันนี้ {f(today)} = {f(prev + today)} แต่ใบเขียน {f(c)}")
             # --- ผลงาน
@@ -320,6 +323,13 @@ def run(args):
     if left:
         raise NeedsHuman("ยังมีแผนที่ไม่ได้ยืนยันค้างอยู่", ", ".join(r["date"] for r in left))
     d["daily"] = [daily[k] for k in sorted(daily, key=lambda s: tuple(int(x) for x in s.split("-")))]
+
+    for k, fin in CFG.get("segment_final", {}).items():
+        s = d.get("segmentStatus", {}).get(k)
+        if s and confirmed and iso(confirmed[-1][0]) >= fin["asOf"]:
+            s["done"] = s["total"] = fin["length"]
+            y, mo, dd = (int(x) for x in fin["asOf"].split("-"))
+            s["asOf"], s["asOfLabel"] = fin["asOf"], f"{dd} {TH_MON[mo]} {y}"
 
     lastC = confirmed[-1][0]
     lastD = from_iso(d["daily"][-1]["iso"])
