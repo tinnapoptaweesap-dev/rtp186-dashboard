@@ -189,7 +189,13 @@ def run(args):
             rep = parse_report(drive.download(fi["id"], os.path.join(td, "r.pdf")), fi["name"])
             name = fi["name"]
             if rep["plan_date"] != t:
-                raise NeedsHuman("วันที่ในไฟล์ไม่ตรงกับชื่อไฟล์", f"`{name}` แต่วันที่แผนในใบคือ {iso(rep['plan_date'])}")
+                # ผู้รับจ้างลืมแก้วันที่แผนบนหัวใบ แต่วันที่ผลงานถูกลำดับ (= วันตามชื่อไฟล์ − 1) → ยึดวันตามชื่อไฟล์
+                if rep["res_date"] == add_days(t, -1) == expect:
+                    notes.append(f"`{name}`: หัวใบเขียนวันที่แผน {iso(rep['plan_date'])} แต่ผลงานเป็นวันที่ {iso(rep['res_date'])} "
+                                 "ตรงลำดับ จึงยึดวันตามชื่อไฟล์")
+                    rep["plan_date"] = t
+                else:
+                    raise NeedsHuman("วันที่ในไฟล์ไม่ตรงกับชื่อไฟล์", f"`{name}` แต่วันที่แผนในใบคือ {iso(rep['plan_date'])}")
             R = rep["res_date"]
             if R != expect:
                 raise NeedsHuman("วันที่ผลงานไม่ต่อเนื่อง",
